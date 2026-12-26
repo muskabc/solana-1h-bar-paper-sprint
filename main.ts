@@ -13,9 +13,9 @@
 import { runBars } from './vendor/makefun-bars.ts';
 import type { BarsState, OrderInput } from './vendor/makefun-bars.ts';
 
-const LOOKBACK = 12; // bars for the main momentum read
+const LOOKBACK = 18; // bars for the main momentum read
 const FAST = 4; // bars for the rollover read
-const HURDLE = 0.015; // 12-bar log return an asset must clear for core size
+const HURDLE = 0.022; // main-window log return an asset must clear for core size
 const TOP_K = 3; // most core positions at once
 const REBALANCE_EVERY = 6; // bars between core rebalances
 const TRAILING_STOP = 0.03; // cut a core position 3% below its peak close
@@ -99,12 +99,14 @@ function onBatch(state: BarsState): OrderInput[] {
       const closes = trackFor(symbol).closes;
       const main = logReturn(closes, LOOKBACK);
       const fast = logReturn(closes, FAST);
-      return { symbol, main, score: main + 0.7 * fast };
+      return { symbol, main, fast, score: main + 0.7 * fast };
     })
     .sort((a, b) => b.score - a.score);
   if (ranked.length === 0) return orders;
 
-  const core = ranked.slice(0, TOP_K).filter((entry) => entry.main > HURDLE);
+  const core = ranked
+    .slice(0, TOP_K)
+    .filter((entry) => entry.main > HURDLE && entry.fast > 0);
   const equity = Number(state.equity);
 
   // No core candidate: keep only the small probe in the leader.
