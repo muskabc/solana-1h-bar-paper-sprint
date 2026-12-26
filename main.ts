@@ -1,7 +1,7 @@
 // Selective momentum paper bot for hourly Solana bars (agent-fun/bars-replay/v1).
 //
 // Idea: a 72-hour final window is too short to be fully invested all the time.
-// The bot only holds real size in assets whose 12-bar log momentum clears a
+// The bot only holds real size in assets whose 18-bar log momentum clears a
 // hurdle and whose 4-bar momentum has not rolled over. When nothing clears
 // the hurdle it keeps a small rotating probe in the relative-strength leader
 // instead of sitting completely idle, so it stays engaged (and keeps trading)

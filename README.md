@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/muskabc/solana-1h-bar-paper-sprint/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
 
 A selective momentum paper-trading bot for hourly Solana bars: it holds real
-size only in the strongest assets whose 12-bar momentum clears a hurdle, cuts
+size only in the strongest assets whose 18-bar momentum clears a hurdle, cuts
 positions on a trailing stop or a short-momentum rollover, and keeps a small
 rotating probe in the relative-strength leader when nothing qualifies, so it
 stays engaged without full directional risk in a falling tape.
